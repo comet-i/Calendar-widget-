@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+
+/* 1. Ensure the parent has a defined size */
+#body {
+  display: flex;
+  position: relative;
+  width: 15.4375rem;
+  height: 15.6875rem;
+  user-select: none; /* Prevents text selection while dragging */
+  border-radius: 20px;
+  margin: 0;
+  background: transparent;
+
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem; /* This creates the space between the day and the quote */
+    width: 15.4375rem;
+    padding: 1rem 1.0625rem;
+    background-color: #81ecff;
+    border-radius: 1.5rem;
+    opacity: 0.9;
+}
+
+#body , .app {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+button, 
+input, 
+textarea, 
+select, 
+.input-field {
+  -webkit-app-region: no-drag;
+}
+
+input[type="text"], 
+textarea, 
+.input-field {
+  cursor: text; 
+}
+
+.title {
+    display: flex;
+    position: absolute;
+    top: 6%;
+    width: 12.6875rem;
+    left: 10%;
+    padding: 0.6rem;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6.25rem;
+    border: 1px solid #C079FF;
+    background: rgba(210, 164, 255, 0.40);
+
+    color: var(--white, #FFF);
+
+    /* text styling */
+    font-family: 'Kavivanar', sans-serif;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    z-index: 10;
+}
+
+
+
+/*Main Calendar Box */
+#calendar {
+  display: flex;
+  position: absolute;
+  inset: 0; /* Shortcut for top/left/width/height: 100% */
+  z-index: 1;
+  background-color: #81ecff;
+  border: 0.5rem solid #4384e6;
+  border-radius: 1rem;
+  opacity: 0.9;
+  overflow: hidden; /* Keeps shadows/gradients inside the rounded corners */
+  -webkit-user-drag: yes; /* Allow dragging the calendar */
+}
+
+#calendar-gradient-overlay {
+  display: flex;
+  position: absolute;
+  justify-content: center;
+  left: 0.975rem;
+  top: 3.925rem;
+  width: 12.6875rem;
+  height: 9.625rem;
+  background: linear-gradient(to bottom, #eedbff 28.365%, rgba(162, 190, 255, 0) 100%);
+  border-radius: 1rem;
+  opacity: 0.95;
+  z-index: 6;
+}
+
+/* 4. Quote Box */
+#quote  {
+  display: flex;
+  position: absolute;
+  left: 9%;
+  bottom: 0.875rem; /* Better to anchor to bottom than a specific top value */
+  width: 200px;
+  padding: 0.8rem;
+  background-color: rgba(210, 164, 255, 0.40);
+  border: 1px solid #C079FF;
+  border-radius: 1.0rem; /* Added for style consistency */
+  box-shadow: 0px 0.25rem 0.25rem 0px rgba(233, 69, 255, 0.757);
+  opacity: 0.9;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 5. Typography - Shared Styles */
+#day, #weekday, #month {
+  display: flex;
+  position: absolute;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 11; /* Ensure text is always on top */
+  font-family: 'Monomaniac One', sans-serif;
+
+}
+
+#day {
+  display: flex;
+  position: absolute;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 11;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -60%); /* Center perfectly */
+  font-size: 5.8125rem;
+  letter-spacing: 0.29rem;;
+  color: white; /* Inside color of the text */
+  -webkit-text-stroke: 2px rgba(255, 64, 223, 0.55);
+}
+
+#weekday {
+  display: inline;
+  left: 27%; /* Approximate position based on your rem */
+  top: 4.7625rem;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 40;
+}
+
+#month {
+  display: flex;
+  right: 10%; /* Approximate position */
+  top: 4.7625rem;
+  transform: translateX(-50%);
+  font-size: 1.25rem;
+  color: #ffffff;
+  font-weight: 50;
+}
+
+ #quote {
+  font-family: 'Kavivanar', sans-serif;
+  color: #fff6f6;
+  font-size: 1rem;
+  text-align: center;
+
+ }
